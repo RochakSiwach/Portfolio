@@ -1,57 +1,3 @@
-// import React from "react";
-// import "./Projects.css";
-
-// const Projects = () => {
-//   const projects = [
-//     {
-//       projectName: "Not A TODO",
-//       link: "https://github.com/RochakSiwach/Not-a-Todo-",
-//     },
-//     {
-//       projectName: "Not A TODO",
-//       link: "https://github.com/RochakSiwach/Not-a-Todo-",
-//     },
-//     {
-//       projectName: "Not A TODO",
-//       link: "https://github.com/RochakSiwach/Not-a-Todo-",
-//     },
-//     {
-//       projectName: "Not A TODO",
-//       link: "https://github.com/RochakSiwach/Not-a-Todo-",
-//     },
-//     {
-//       projectName: "Not A TODO",
-//       link: "https://github.com/RochakSiwach/Not-a-Todo-",
-//     },
-//   ];
-
-//   return (
-//     <div className="projects">
-
-//       <div className="heading">
-//         <h5 className="project-heading">Projects</h5>
-//       </div>
-
-//       <div className="projects-grid">
-//         {projects.map((value, idx) => (
-//           <div key={idx} className="projects-data">
-//             <a
-//               href={value.link}
-//               className="project-link"
-//               target="_blank"
-//               rel="noreferrer"
-//             >
-//               {value.projectName}
-//             </a>
-//           </div>
-//         ))}
-//       </div>
-
-//     </div>
-//   );
-// };
-
-// export default Projects;
 
 import React, { useState } from "react";
 import "./Projects.css";
@@ -66,7 +12,7 @@ const Projects = () => {
 
     {
       projectName: "CodeSphere",
-      link: "#",
+      link: "https://github.com/RochakSiwach/Code-Sphere",
       image: "/projects/project2.png",
     },
 
@@ -107,7 +53,6 @@ const Projects = () => {
       <div className="projects-grid">
         <div className="projects-stack">
           {projects.map((project, idx) => {
-            // Current project ke according card ki position calculate karna
             const position =
               (idx - currentIndex + projects.length) % projects.length;
 
@@ -115,7 +60,7 @@ const Projects = () => {
               <div
                 key={idx}
                 className="projects-data"
-                // CSS ko card ki current position provide karna
+
                 style={{
                   "--position": position,
                 }}

@@ -51,7 +51,6 @@ leetCodeRoute.get("/leetCode-profile/solved", async (req, res) => {
 
         const data = await response.json();
 
-
         const {
             solvedProblem,
             easySolved,
@@ -71,7 +70,6 @@ leetCodeRoute.get("/leetCode-profile/solved", async (req, res) => {
         }));
 
 
-        // Step 3: Send response
         return res.status(200).json({
             success: true,
             message: "LeetCode Solved Data fetched successfully",

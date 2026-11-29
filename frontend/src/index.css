@@ -50,12 +50,12 @@ body {
   min-height: 760px;
 }
 
-/* TechStack aur Scene wala wrapper div gayab, dono seedha grid mein aayenge */
+
 #root > div > div:has(> .tech) {
   display: contents;
 }
 
-/* ProblemSolving aur Github ke bahar wale div ko jagah do, taaki andar ka card poori height le */
+
 #root > div > div:has(> .problemSolving) {
   display: flex;
 
