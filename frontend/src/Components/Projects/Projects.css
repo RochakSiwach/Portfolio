@@ -8,6 +8,8 @@
   position: relative;
   grid-area: projects;
 
+  margin-left: calc(clamp(240px, 22vw, 340px) * -0.2);
+
   min-width: 0;
   min-height: 0;
 
@@ -46,6 +48,7 @@
 
   flex: 1;
   min-width: 0;
+  /* min-height: 0; */
 
   overflow: hidden;
 }
@@ -53,16 +56,19 @@
 .projects-stack {
   position: absolute;
   inset: 0;
+
+  padding-bottom: 40px;
+  box-sizing: border-box;
 }
 
 .projects-data {
   position: absolute;
 
-  top: 50%;
+  top: calc(50% - 5px);
   left: 0;
 
-  width: clamp(200px, 62%, 400px);
-  height: min(210px, 86%);
+  width: clamp(200px, 72%, 520px);
+  height: 210px;
 
   border-radius: 12px;
   overflow: hidden;
@@ -112,6 +118,7 @@
 
   width: 100%;
   padding: 12px;
+  box-sizing: border-box;
 
   background: linear-gradient(
     transparent,
@@ -154,6 +161,7 @@
 
 @media (max-width: 1100px) {
   .projects {
+    margin-left: 0;
     min-height: 260px;
   }
 }

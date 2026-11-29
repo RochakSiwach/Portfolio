@@ -73,16 +73,47 @@ const Github = () => {
     },[])
 
   return (
-    <div>
-      <div className="github">
-          <p>Repo : {data?.profileData?.public_repos}</p>
-          <p>created_at : {data?.profileData?.created_at}</p>
+  <div className="github">
 
-          <p>Pushed_AT : {value?.pushed_at}</p>
+    {/* First Row: 3 Stats */}
+    <div className="github-stats">
 
+      <div className="stat-card">
+        <p>Public Repos</p>
+        <h3>{data?.profileData?.public_repos ?? 0}</h3>
       </div>
+
+      <div className="stat-card">
+        <p>Total Commits</p>
+        <h3>0</h3>
+      </div>
+
+      <div className="stat-card">
+        <p>Languages</p>
+        <h3>0</h3>
+      </div>
+
     </div>
-  );
+
+    {/* Second Row: All Repositories */}
+    <div className="github-repos">
+
+      <h3>Repositories</h3>
+
+      {value?.repos?.map((repo) => (
+
+        <div key={repo.name} className="repo-card">
+
+          <h4>{repo.name}</h4>
+
+        </div>
+
+      ))}
+
+    </div>
+
+  </div>
+);
 };
 
 export default Github;

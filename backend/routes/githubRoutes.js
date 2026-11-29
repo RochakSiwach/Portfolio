@@ -7,7 +7,7 @@ githubRoute.get("/profile", async (req, res) => {
   try {
     const response = await fetch("https://api.github.com/users/rochaksiwach");
 
-    // console.log("Response lene ke baad : ", response.status);
+    console.log("Response lene ke baad : ", response.status);
 
     if (!response.ok) {
       return res.status(response.status).json({

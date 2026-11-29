@@ -87,7 +87,6 @@ return (
     <div className="line"></div>
 
     <div className="problemFooter">
-      <span className="statusDot"></span>
       <span>Code. Learn. Repeat.</span>
     </div>
 
