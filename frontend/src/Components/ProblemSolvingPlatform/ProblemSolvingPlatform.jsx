@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
 import "./ProblemSolvingPlatform.css";
+import { SiLeetcode} from "react-icons/si";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 const ProblemSolving = () => {
   const [data, setData] = useState(null);
@@ -9,7 +12,7 @@ const ProblemSolving = () => {
     async function handleLeetCodeProfile() {
       try {
         const response = await fetch(
-          "http://localhost:3000/api/leetcode/leetCode-profile",
+          `${API_URL}/api/leetcode/leetCode-profile`,
         );
 
         if (!response.ok) {
@@ -34,7 +37,7 @@ const ProblemSolving = () => {
     async function handleLeetCodeProblem() {
       try {
         const response = await fetch(
-          "http://localhost:3000/api/leetcode/leetCode-profile/solved",
+          `${API_URL}/api/leetcode/leetCode-profile/solved`,
         );
 
         if (!response.ok) {
@@ -42,8 +45,6 @@ const ProblemSolving = () => {
         }
 
 const value = await response.json();
-
-setValue(value);
 
         setValue(value);
       } catch (error) {
@@ -63,7 +64,8 @@ return (
     <div className="leetcodeCard">
 
       <div className="leetcodeHeader">
-        <span className="leetcodeStatus">LeetCode</span>
+         <SiLeetcode size={30}/>
+        {/* <span className="leetcodeStatus">LeetCode</span> */}
       </div>
 
       <div className="leetcodeDetails">
@@ -96,5 +98,3 @@ return (
 };
 
 export default ProblemSolving;
-
-

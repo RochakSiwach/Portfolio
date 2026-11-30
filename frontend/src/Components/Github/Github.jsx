@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import './Github.css';
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 
 const Github = () => { 
 
@@ -15,7 +17,7 @@ const Github = () => {
 
         try {
 
-          const response = await fetch("http://localhost:3000/api/github/profile");
+          const response = await fetch(`${API_URL}/api/github/profile`);
 
           if(!response.ok){
             throw new Error(`http error ${response.status}`)
@@ -51,7 +53,7 @@ const Github = () => {
         
         try {
           
-          const response = await fetch("http://localhost:3000/api/github/repos")
+          const response = await fetch(`${API_URL}/api/github/repos`)
 
           if(!response.ok){
             throw new Error(`http error ${response.status}`)
@@ -75,7 +77,7 @@ const Github = () => {
   return (
   <div className="github">
 
-    {/* First Row: 3 Stats */}
+{/* 
     <div className="github-stats">
 
       <div className="stat-card">
@@ -93,12 +95,11 @@ const Github = () => {
         <h3>0</h3>
       </div>
 
-    </div>
+    </div> */}
 
-    {/* Second Row: All Repositories */}
     <div className="github-repos">
 
-      <h3>Repositories</h3>
+      <h3>Some Public Repositories.....</h3>
 
       {value?.repos?.map((repo) => (
 

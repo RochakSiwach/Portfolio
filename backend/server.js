@@ -8,15 +8,10 @@ const cors = require("cors");
 const server = express();
 const port = process.env.PORT || 3001;
 
-// Middlewares
 server.use(express.json());
 server.use(cors());
 
-// Database connection
-const connectingMongoDb = require("./config/db");
-connectingMongoDb();
 
-// Routes
 const githubRoute = require("./routes/githubRoutes")
 const leetCodeRoute = require("./routes/leetCodeRoute")
 
@@ -25,8 +20,6 @@ server.use("/api/github", githubRoute);
 server.use("/api/leetcode", leetCodeRoute)
 
 
-
-// Global error handler
 server.use((error, req, res, next) => {
     console.error(error);
 
